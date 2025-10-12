@@ -8,10 +8,6 @@ spring:
     gateway:
       server:
         webflux:
-#          discovery:
-#            locator:
-#              enabled: true
-#              lower-case-service-id: true
           routes:
             - id: restaurant-service
               uri: lb://RESTAURANT-SERVICE
@@ -36,7 +32,7 @@ spring:
             scope: openid,profile,email
         provider:
           keycloak:
-            issuer-uri: http://localhost:9090/realms/Oauth
+            issuer-uri: https://localhost:9090/realms/Oauth
             token-uri: http://localhost:9090/realms/Oauth/protocol/openid-connect/token
 
 eureka:
